@@ -42,9 +42,9 @@ root /var/www/html/infcloud/;
 
 if ($ssl_protocol = "") {
 
-     return 301 https://$server_name$request_uri;
+return 301 https://$server_name$request_uri;
 
- }
+}
 
 ***
 
