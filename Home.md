@@ -6,11 +6,17 @@ I searched long for a tutorial how to configure nginx, radicale and infcloud. Wh
 
 Here's the configuration that works fine for me, may be it's although a solution for you.
 
+***
+
 ## Radicale (v2.90) Basic Setup works fine
 https://radicale.org/setup/
 
+***
+
 ## Letsencrypt works simple and fine too
 https://github.com/certbot/certbot certbot certonly --standalone --rsa-key-size 4096 -d www.yourdomain.net -d yourdomain.net -d dav.yourdomain.net
+
+***
 
 ## nginx config sample: /etc/nginx/sites-available/dav.yourdomain.net.conf
 
@@ -31,6 +37,8 @@ https://github.com/certbot/certbot certbot certonly --standalone --rsa-key-size 
 >     return 301 https://$server_name$request_uri;
 > }
 
+***
+
 `### Radicale Simple WebDAV CalDAV / CardDAV`
 `location /radicale/ { # The trailing / is important!`
 `proxy_pass        http://127.0.0.1:5232/; # The / is important!`
@@ -39,6 +47,8 @@ https://github.com/certbot/certbot certbot certonly --standalone --rsa-key-size 
 `proxy_pass_header Authorization;`
 `}`
 `}`
+
+***
 
 ## InfCloud mayor settings is only in the config.js
 /var/www/html/infcloud/
@@ -63,6 +73,8 @@ search for globalNetworkCheckSettings and change the top like this:
 
 after your changes, don't forget to start the script inside the infcloud dir.
 ./cache_update.sh 
+
+***
 
 thats all.
 
