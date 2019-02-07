@@ -14,22 +14,22 @@ https://github.com/certbot/certbot certbot certonly --standalone --rsa-key-size 
 
 ## nginx config sample: /etc/nginx/sites-available/dav.yourdomain.net.conf
 
-`server {`
-`listen 80;`
-`listen [::]:80;`
-`listen 443 ssl http2;`
-`listen [::]:443 ssl http2;`
+> server {
+> listen 80;
+> listen [::]:80;
+> listen 443 ssl http2;
+> listen [::]:443 ssl http2;
 
-`ssl_certificate /etc/letsencrypt/live/dav.yourdomain.net/fullchain.pem;`
-`ssl_certificate_key /etc/letsencrypt/live/dav.yourdomain.net/privkey.pem;`
+> ssl_certificate /etc/letsencrypt/live/dav.yourdomain.net/fullchain.pem;
+> ssl_certificate_key /etc/letsencrypt/live/dav.yourdomain.net/privkey.pem;
 
-`server_name dav.yourdomain.net;`
+> server_name dav.yourdomain.net;
 
-`root /var/www/html/infcloud/;`
+> root /var/www/html/infcloud/;
 
-`if ($ssl_protocol = "") {`
-    `return 301 https://$server_name$request_uri;`
-`}`
+> if ($ssl_protocol = "") {
+>     return 301 https://$server_name$request_uri;
+> }
 
 `### Radicale Simple WebDAV CalDAV / CardDAV`
 `location /radicale/ { # The trailing / is important!`
