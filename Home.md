@@ -46,16 +46,22 @@ return 301 https://$server_name$request_uri;
 
 }
 
-***
+ #Radicale Simple WebDAV CalDAV / CardDAV
 
-`### Radicale Simple WebDAV CalDAV / CardDAV`
-`location /radicale/ { # The trailing / is important!`
-`proxy_pass        http://127.0.0.1:5232/; # The / is important!`
-`proxy_set_header  X-Script-Name /radicale;`
-`proxy_set_header  X-Forwarded-For $proxy_add_x_forwarded_for;`
-`proxy_pass_header Authorization;`
-`}`
-`}`
+location /radicale/ { # The trailing / is important!
+
+proxy_pass        http://127.0.0.1:5232/; # The / is important!
+
+proxy_set_header  X-Script-Name /radicale;
+
+proxy_set_header  X-Forwarded-For $proxy_add_x_forwarded_for;
+
+proxy_pass_header Authorization;
+
+ }
+
+}
+
 
 ***
 
