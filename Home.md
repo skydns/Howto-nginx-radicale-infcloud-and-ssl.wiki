@@ -2,9 +2,9 @@
 
 Help for configuration nginx with radicale and infcloud
 
-I searched long for a tutorial, how to configure nginx, radicale and infcloud. While radicale setup is very simple, the configuration of infcloud won't be if you don't know what to do.
+I searched long for a tutorial how to configure nginx, radicale and infcloud. While radicale setup is very simple, the configuration of infcloud won't be if you don't know what to do.
 
-Heres the configuration that works fine with me, may be it's altough a solution for you.
+Here's the configuration that works fine for me, may be it's although a solution for you.
 
 ## Radicale (v2.90) Basic Setup works fine
 https://radicale.org/setup/
@@ -61,4 +61,13 @@ search for globalNetworkCheckSettings and change the top like this:
 	`backgroundCalendars: []`
 `}`
 
+after your changes, don't forget to start the script inside the infcloud dir.
+./cache_update.sh 
+
 thats all.
+
+you will find radicale here:
+https://dav.yourdomain.net/radicale
+
+and infcloud here:
+https://dav.yourdomain.net
